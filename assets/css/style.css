@@ -1,0 +1,184 @@
+/* Research Category Sidebar Styles */
+
+.research-category-sidebar-widget {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+}
+
+.research-category-sidebar {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.category-section {
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.category-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.category-title {
+    font-size: 18px;
+    color: #2271b1;
+    font-weight: 600;
+    margin: 0 0 15px 0;
+    padding: 0;
+    line-height: 1.4;
+    display: flex;
+    align-items: center;
+}
+
+.product-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.product-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.product-list li:last-child {
+    border-bottom: none;
+}
+
+.product-list a {
+    font-size: 14px;
+    color: #333333;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: block;
+    position: relative;
+    padding-left: 15px;
+}
+
+.product-list a:before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.product-list a:hover {
+    color: #2271b1;
+    padding-left: 20px;
+}
+
+.product-list a:hover:before {
+    opacity: 1;
+}
+
+.category-count {
+    font-size: 0.85em;
+    opacity: 0.7;
+    margin-left: 5px;
+}
+
+/* Accordion Styles */
+.accordion-icon {
+    margin-right: 10px;
+    font-weight: bold;
+    transition: transform 0.3s ease;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.category-section.active .accordion-icon {
+    transform: rotate(45deg);
+}
+
+.rcs-accordion-enabled .product-list {
+    display: none;
+    margin-top: 10px;
+    animation: slideDown 0.3s ease;
+}
+
+.rcs-accordion-enabled .category-section.active .product-list {
+    display: block;
+}
+
+.rcs-accordion-enabled .category-title {
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.3s ease;
+}
+
+.rcs-accordion-enabled .category-title:hover {
+    opacity: 0.8;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .research-category-sidebar {
+        padding: 15px;
+    }
+    
+    .category-title {
+        font-size: 16px;
+    }
+    
+    .product-list a {
+        font-size: 13px;
+    }
+}
+
+/* Widget Customizer Styles */
+.widget .color-picker {
+    max-width: 100%;
+}
+
+/* Loading State */
+.research-category-sidebar.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* Empty State */
+.research-category-sidebar .no-products {
+    padding: 20px;
+    text-align: center;
+    color: #666;
+    font-style: italic;
+}
+
+/* Admin Widget Form Styles */
+.widget-content .color-picker {
+    width: 100%;
+    padding: 3px;
+}
+
+.widget-content label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.widget-content small {
+    display: block;
+    margin-top: 5px;
+    color: #666;
+    font-style: italic;
+}
+
+.widget-content input[type="number"] {
+    width: 100%;
+}
